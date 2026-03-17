@@ -1,0 +1,509 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/pabloooo-colab/Jupiter/blob/main/Trabajo_Juan_Pablo_Preciado\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "kEYNI-n-6STn"
+      },
+      "source": [
+        "# Caso práctico: Analista de inversiones\n",
+        "\n",
+        "Imagina que trabajas como **analista financiero** en una empresa de inversión.\n",
+        "\n",
+        "Tu equipo debe decidir en cuál proyecto invertir.\n",
+        "\n",
+        "La empresa solo puede elegir **un proyecto**.\n",
+        "\n",
+        "Tu tarea será usar **Python para analizar la rentabilidad de cada proyecto** utilizando el **Valor Presente Neto (VPN)**."
+      ],
+      "id": "kEYNI-n-6STn"
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "POglWVde6STq"
+      },
+      "source": [
+        "## ¿Qué es el Valor Presente Neto (VPN)?\n",
+        "\n",
+        "El **Valor Presente Neto (VPN)** permite determinar si un proyecto de inversión es rentable.\n",
+        "\n",
+        "- Si **VPN > 0** → el proyecto genera valor.\n",
+        "- Si **VPN < 0** → el proyecto no es rentable.\n",
+        "\n",
+        "Fórmula:\n",
+        "\n",
+        "$$VPN = \\\\sum \\\n",
+        "rac{Flujo_t}{(1+r)^t} - Inversión\\ Inicial$$"
+      ],
+      "id": "POglWVde6STq"
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "J-ZS7u0c6STr"
+      },
+      "source": [
+        "## Proyectos de inversión\n",
+        "\n",
+        "Usaremos **diccionarios en Python** para representar cada proyecto."
+      ],
+      "id": "J-ZS7u0c6STr"
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "id": "9PNSKFtd6STr"
+      },
+      "outputs": [],
+      "source": [
+        "proyecto_A = {\n",
+        "    'nombre': 'Proyecto Solar',\n",
+        "    'inversion': 8000,\n",
+        "    'flujos': [2500, 3000, 3500, 4000],\n",
+        "    'tasa': 0.10\n",
+        "}\n",
+        "\n",
+        "proyecto_B = {\n",
+        "    'nombre': 'Proyecto Tecnológico',\n",
+        "    'inversion': 10000,\n",
+        "    'flujos': [3000, 3500, 4200, 4500],\n",
+        "    'tasa': 0.10\n",
+        "}\n",
+        "\n",
+        "proyecto_C = {\n",
+        "    'nombre': 'Proyecto Logístico',\n",
+        "    'inversion': 7000,\n",
+        "    'flujos': [1800, 2600, 3200, 3800],\n",
+        "    'tasa': 0.10\n",
+        "}"
+      ],
+      "id": "9PNSKFtd6STr"
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "5ngD0LLw6STs"
+      },
+      "source": [
+        "## Calcular el VPN usando `for`"
+      ],
+      "id": "5ngD0LLw6STs"
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 2,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "QSlJxEFT6STs",
+        "outputId": "315d0327-7284-42bc-bce2-5e367217cf53"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "VPN del proyecto A: 2113.722\n"
+          ]
+        }
+      ],
+      "source": [
+        "vpn = -proyecto_A['inversion']\n",
+        "\n",
+        "for t, flujo in enumerate(proyecto_A['flujos']):\n",
+        "    vpn += flujo / (1 + proyecto_A['tasa'])**(t+1)\n",
+        "\n",
+        "print('VPN del proyecto A:', round(vpn, 3))"
+      ],
+      "id": "QSlJxEFT6STs"
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "DvY7hh0t6STs"
+      },
+      "source": [
+        "## Ejercicio\n",
+        "\n",
+        "Calcule el VPN del **Proyecto B** y **Proyecto C**."
+      ],
+      "id": "DvY7hh0t6STs"
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 3,
+      "metadata": {
+        "id": "RoRyj9V_6STt",
+        "outputId": "6f700703-f9e4-4e96-f6fc-391ecfa46246",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        }
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "VPN del proyecto B: 1848.917\n"
+          ]
+        }
+      ],
+      "source": [
+        "# Escribe aquí tu código\n",
+        "# Definición de datos\n",
+        "proyecto_B = {\n",
+        "    'nombre': 'Proyecto Tecnológico',\n",
+        "    'inversion': 10000,\n",
+        "    'flujos': [3000, 3500, 4200, 4500],\n",
+        "    'tasa': 0.10\n",
+        "}\n",
+        "\n",
+        "# Cálculo del VPN\n",
+        "vpn_b = -proyecto_B['inversion']\n",
+        "\n",
+        "for t, flujo in enumerate(proyecto_B['flujos']):\n",
+        "    vpn_b += flujo / (1 + proyecto_B['tasa'])**(t+1)\n",
+        "\n",
+        "print('VPN del proyecto B:', round(vpn_b, 3))\n"
+      ],
+      "id": "RoRyj9V_6STt"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Definición de datos\n",
+        "proyecto_C = {\n",
+        "    'nombre': 'Proyecto Logístico',\n",
+        "    'inversion': 7000,\n",
+        "    'flujos': [1800, 2600, 3200, 3800],\n",
+        "    'tasa': 0.10\n",
+        "}\n",
+        "\n",
+        "# Cálculo del VPN\n",
+        "vpn_c = -proyecto_C['inversion']\n",
+        "\n",
+        "for t, flujo in enumerate(proyecto_C['flujos']):\n",
+        "    vpn_c += flujo / (1 + proyecto_C['tasa'])**(t+1)\n",
+        "\n",
+        "print('VPN del proyecto C:', round(vpn_c, 3))"
+      ],
+      "metadata": {
+        "id": "L0b_F64VWvqi",
+        "outputId": "a989025d-6f86-41dc-9ebe-3ada52a8dc82",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        }
+      },
+      "id": "L0b_F64VWvqi",
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "VPN del proyecto C: 1784.782\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "3V4JLErT6STt"
+      },
+      "source": [
+        "## Decisión con `if`"
+      ],
+      "id": "3V4JLErT6STt"
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 5,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "IyQdXqso6STt",
+        "outputId": "7387b311-8faa-447b-8063-49e5740e700b"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "El proyecto es rentable\n"
+          ]
+        }
+      ],
+      "source": [
+        "if vpn > 0:\n",
+        "    print('El proyecto es rentable')\n",
+        "else:\n",
+        "    print('El proyecto no es rentable')"
+      ],
+      "id": "IyQdXqso6STt"
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "RPC_OJv36STt"
+      },
+      "source": [
+        "## Analizar todos los proyectos"
+      ],
+      "id": "RPC_OJv36STt"
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 6,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "D5SUod3N6STt",
+        "outputId": "dc7caf5e-1653-4a52-f8dc-999a725baaf4"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Proyecto Solar VPN: 2113.72\n",
+            "Proyecto Tecnológico VPN: 1848.92\n",
+            "Proyecto Logístico VPN: 1784.78\n"
+          ]
+        }
+      ],
+      "source": [
+        "proyectos = [proyecto_A, proyecto_B, proyecto_C]\n",
+        "\n",
+        "for proyecto in proyectos:\n",
+        "    vpn = -proyecto['inversion']\n",
+        "\n",
+        "    for t, flujo in enumerate(proyecto['flujos']):\n",
+        "        vpn += flujo / (1 + proyecto['tasa'])**(t+1)\n",
+        "\n",
+        "    print(proyecto['nombre'], 'VPN:', round(vpn, 2))"
+      ],
+      "id": "D5SUod3N6STt"
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "0u_hf84d6STu"
+      },
+      "source": [
+        "## Simulación de tasas con `while`"
+      ],
+      "id": "0u_hf84d6STu"
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 7,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "-JnBtAQo6STu",
+        "outputId": "a580eb6c-9fd5-49e5-fff1-c9be783c09f4"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Tasa: 0.05 VPN: 3416.28\n",
+            "Tasa: 0.1 VPN: 2113.72\n",
+            "Tasa: 0.15000000000000002 VPN: 1030.66\n",
+            "Tasa: 0.2 VPN: 121.14\n"
+          ]
+        }
+      ],
+      "source": [
+        "tasa = 0.05\n",
+        "\n",
+        "while tasa <= 0.20:\n",
+        "    vpn = -proyecto_A['inversion']\n",
+        "\n",
+        "    for t, flujo in enumerate(proyecto_A['flujos']):\n",
+        "        vpn += flujo / (1 + tasa)**(t+1)\n",
+        "\n",
+        "    print('Tasa:', tasa, 'VPN:', round(vpn, 2))\n",
+        "\n",
+        "    tasa += 0.05"
+      ],
+      "id": "-JnBtAQo6STu"
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "bXrQvJUHZWGA"
+      },
+      "id": "bXrQvJUHZWGA",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "vDtiojdZ6STu"
+      },
+      "source": [
+        "## Reto final\n",
+        "\n",
+        "1. Calcule el VPN de los tres proyectos.\n",
+        "2. Determine cuál proyecto tiene el **VPN más alto**.\n",
+        "3. Justifique la decisión."
+      ],
+      "id": "vDtiojdZ6STu"
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Definición de los proyectos\n",
+        "proyecto_A = {\n",
+        "    'nombre': 'Proyecto Solar',\n",
+        "    'inversion': 8000,\n",
+        "    'flujos': [2500, 3000, 3500, 4000],\n",
+        "    'tasa': 0.10\n",
+        "}\n",
+        "\n",
+        "proyecto_B = {\n",
+        "    'nombre': 'Proyecto Tecnológico',\n",
+        "    'inversion': 10000,\n",
+        "    'flujos': [3000, 3500, 4200, 4500],\n",
+        "    'tasa': 0.10\n",
+        "}\n",
+        "\n",
+        "proyecto_C = {\n",
+        "    'nombre': 'Proyecto Logístico',\n",
+        "    'inversion': 7000,\n",
+        "    'flujos': [1800, 2600, 3200, 3800],\n",
+        "    'tasa': 0.10\n",
+        "}\n",
+        "\n",
+        "# Los agrupamos en una lista para procesarlos fácilmente\n",
+        "proyectos = [proyecto_A, proyecto_B, proyecto_C]"
+      ],
+      "metadata": {
+        "id": "Ce6ABtOiZXCr"
+      },
+      "id": "Ce6ABtOiZXCr",
+      "execution_count": 8,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(\"--- CÁLCULO DE VALORES ---\")\n",
+        "\n",
+        "for p in proyectos:\n",
+        "    vpn = -p['inversion']\n",
+        "    for t, flujo in enumerate(p['flujos']):\n",
+        "        # Aplicamos la fórmula: flujo / (1 + r)^t\n",
+        "        vpn += flujo / (1 + p['tasa'])**(t+1)\n",
+        "\n",
+        "    # Guardamos el resultado dentro del mismo diccionario\n",
+        "    p['vpn_final'] = round(vpn, 2)\n",
+        "    print(f\"{p['nombre']}: VPN = ${p['vpn_final']}\")"
+      ],
+      "metadata": {
+        "id": "B54jJSw8ZbAs",
+        "outputId": "b4ebdbd1-369d-4a82-f9b1-8e298341e4ad",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        }
+      },
+      "id": "B54jJSw8ZbAs",
+      "execution_count": 9,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "--- CÁLCULO DE VALORES ---\n",
+            "Proyecto Solar: VPN = $2113.72\n",
+            "Proyecto Tecnológico: VPN = $1848.92\n",
+            "Proyecto Logístico: VPN = $1784.78\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Determinamos cuál es el más alto\n",
+        "mejor_proyecto = max(proyectos, key=lambda x: x['vpn_final'])\n",
+        "\n",
+        "print(\"--- RECOMENDACIÓN FINAL ---\")\n",
+        "print(f\"El proyecto con el VPN más alto es: {mejor_proyecto['nombre']}\")\n",
+        "print(f\"Valor: ${mejor_proyecto['vpn_final']}\")\n",
+        "\n",
+        "print(\"\\nJUSTIFICACIÓN:\")\n",
+        "print(f\"Se recomienda el {mejor_proyecto['nombre']} porque, tras descontar los flujos \")\n",
+        "print(f\"a una tasa del {int(mejor_proyecto['tasa']*100)}%, es el que genera mayor riqueza \")\n",
+        "print(f\"adicional para la empresa (${mejor_proyecto['vpn_final']}).\")"
+      ],
+      "metadata": {
+        "id": "FIzKd9nIZii4",
+        "outputId": "7284cbe3-39ec-4a24-af00-ccdcdca56db5",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        }
+      },
+      "id": "FIzKd9nIZii4",
+      "execution_count": 10,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "--- RECOMENDACIÓN FINAL ---\n",
+            "El proyecto con el VPN más alto es: Proyecto Solar\n",
+            "Valor: $2113.72\n",
+            "\n",
+            "JUSTIFICACIÓN:\n",
+            "Se recomienda el Proyecto Solar porque, tras descontar los flujos \n",
+            "a una tasa del 10%, es el que genera mayor riqueza \n",
+            "adicional para la empresa ($2113.72).\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [],
+      "metadata": {
+        "id": "xxlZbTGEawUs"
+      },
+      "id": "xxlZbTGEawUs"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Python 3",
+      "language": "python",
+      "name": "python3"
+    },
+    "colab": {
+      "provenance": [],
+      "include_colab_link": true
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
